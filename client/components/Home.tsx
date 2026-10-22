@@ -24,8 +24,8 @@ function Home() {
   }
 
   return (
-     
     <>
+    <div>
       <button onClick={()=>{genHandler(1)}} >Gen1</button>
       <button onClick={()=>{genHandler(2)}} >Gen2</button>
       <button onClick={()=>{genHandler(3)}} >Gen3</button>
@@ -44,7 +44,9 @@ function Home() {
           
         ))}
       </ul>
+    </div>
     </>
+  
   )
 }
 

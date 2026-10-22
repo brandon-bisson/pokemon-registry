@@ -6,7 +6,7 @@ export interface PokemonGeneration {
   weight: number
   height: number
   names?: Name[]
-  pokemon_species: ApiLink[]
+  pokemon_species: Pokemon[]
   types?: ApiLink[]
   version_groups?: ApiLink[]
 }

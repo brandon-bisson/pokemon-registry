@@ -10,6 +10,8 @@ import Home from './components/Home'
 const routes = createRoutesFromElements(
   <Route path="/" element={<App />}>
     <Route index element={<Home />} />
+    <Route path='/team-builder' ></Route>
+    <Route path='/pokemon/:name' />
   </Route>,
 )
 

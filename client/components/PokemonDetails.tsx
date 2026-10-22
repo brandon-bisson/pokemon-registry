@@ -2,8 +2,23 @@ import { useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { fetchPokemonByName } from '../apis/pokemon'
 import LoadingSpinner from './LoadingSpinner'
+import { useEffect } from 'react'
+
 
 function PokemonDetails () {
+
+
+  function cry(id: number) {
+  const audio = new Audio(
+    `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`
+  )
+  audio.volume = 0.4
+  void audio.play().catch((error) => {
+    console.error('Could not play Pokémon cry:', error)
+  })
+}
+
+  
   const { name } = useParams()
   const {
     data: pokemon,
@@ -14,6 +29,13 @@ function PokemonDetails () {
     queryKey: ['pokemon', name],
     queryFn: () => fetchPokemonByName(name as string),
   })
+
+  useEffect(() => {
+  if (!pokemon) return
+  cry(pokemon.id)
+}, [pokemon?.id])
+
+
   console.log(pokemon)
   if (isPending) {
     return <LoadingSpinner />
@@ -23,9 +45,13 @@ function PokemonDetails () {
     return <p>Error the pokemon got away! {error.message}</p>
   }
 
+  
+
+
+
   return (
     <div>
-      <h1>{name}</h1>
+      <h1>{name.toUpperCase()}</h1>
       <h2>Types: </h2>
       {pokemon.types.map(({ type, slot }) => (
         <p key={slot}>{type.name}</p>
@@ -33,7 +59,12 @@ function PokemonDetails () {
       <img
         src={pokemon.sprites.front_default}
         alt={`Front Default Sprite for ${pokemon.name}`}
+        onClick={() => cry(pokemon.id)}
       />
+      <section>
+       <h2>Height: {pokemon.height / 10}{'m'}</h2> 
+       <h2>Weight: {pokemon.weight / 10}{'kg'}</h2>
+       </section>
       <section>
         <h2>Abilities: </h2>
         {pokemon.abilities.map(({ ability, slot }) => (

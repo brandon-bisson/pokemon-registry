@@ -3,7 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchPokemonByName } from '../apis/pokemon'
 import LoadingSpinner from './LoadingSpinner'
 import { useEffect } from 'react'
+import { useAddPokemon } from '../functions/useAddPokemon'
 
+//import Home from '/home'
+//import { Link } from 'react-router'
 
 function PokemonDetails () {
 
@@ -29,7 +32,7 @@ function PokemonDetails () {
     queryKey: ['pokemon', name],
     queryFn: () => fetchPokemonByName(name as string),
   })
-
+  const addMutation = useAddPokemon()
   useEffect(() => {
   if (!pokemon) return
   cry(pokemon.id)
@@ -45,13 +48,20 @@ function PokemonDetails () {
     return <p>Error the pokemon got away! {error.message}</p>
   }
 
-  
-
 
 
   return (
+    
     <div>
       <h1>{name.toUpperCase()}</h1>
+      
+      {addMutation.isPending && <p>Loading...</p>}
+      {addMutation.isSuccess && <p>Added!</p>}
+      
+      <button onClick={()=>{addMutation.mutate({ "og-name": pokemon.name,
+  "custom-name": pokemon.name,
+  "og-id": pokemon.id,
+  moves: pokemon.moves.slice(0, 3) })}}>Add Pokemon to team</button> 
       <h2>Types: </h2>
       {pokemon.types.map(({ type, slot }) => (
         <p key={slot}>{type.name}</p>

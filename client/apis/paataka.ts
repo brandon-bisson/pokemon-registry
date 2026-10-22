@@ -1,6 +1,6 @@
 import request from 'superagent'
-import { TOKEN } from '../env'
-import { Team } from '../../models/paataka.ts'
+import { TOKEN } from '../env.ts'
+import { Team } from '../../models/paataka'
 // import type 
 
 

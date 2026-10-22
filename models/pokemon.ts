@@ -3,6 +3,8 @@ export interface PokemonGeneration {
   main_region: ApiLink
   moves?: ApiLink[]
   name: string
+  weight: number
+  height: number
   names?: Name[]
   pokemon_species: ApiLink[]
   types?: ApiLink[]

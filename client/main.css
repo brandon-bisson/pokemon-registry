@@ -152,6 +152,181 @@ body,
   }
 }
 
+.home-page {
+  --registry-gold: #c8a96b;
+  --registry-line: rgb(200 169 107 / 30%);
+  --registry-muted: #aaa6a0;
+}
+
+.home-database {
+  margin-bottom: 1.75rem;
+}
+
+.home-eyebrow,
+.generation-label,
+.registry-record-id {
+  color: var(--registry-gold);
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home-eyebrow {
+  margin: 0 0 0.5rem;
+}
+
+.home-database h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 600;
+}
+
+.home-intro {
+  margin: 0.5rem 0 0;
+  color: var(--registry-muted);
+}
+
+.generation-panel {
+  padding: 1rem;
+  border: 1px solid var(--registry-line);
+  border-left: 3px solid var(--registry-gold);
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 3%);
+}
+
+.generation-label {
+  margin: 0 0 0.75rem;
+}
+
+.generation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.generation-button {
+  min-width: 3.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--registry-line);
+  border-radius: 0.2rem;
+  background: #1b1918;
+  color: #e8e1d4;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.generation-button:hover,
+.generation-button.is-selected {
+  border-color: var(--registry-gold);
+  background: #47361d;
+  color: #f4dfb2;
+}
+
+.generation-button:focus-visible,
+.registry-record-link:focus-visible {
+  outline: 2px solid var(--rocket-gold-light);
+  outline-offset: 3px;
+}
+
+.registry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--registry-line);
+}
+
+.registry-heading h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.registry-heading span {
+  color: var(--registry-muted);
+  font-family: monospace;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.pokemon-registry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pokemon-registry-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+  padding: 0.7rem;
+  border: 1px solid var(--registry-line);
+  border-radius: 0.25rem;
+  background: linear-gradient(145deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 2%));
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.pokemon-registry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--registry-gold);
+  background-color: rgb(200 169 107 / 8%);
+}
+
+.registry-record-id {
+  grid-column: 1 / -1;
+  color: var(--registry-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.pokemon-registry-card img {
+  width: 3.5rem;
+  height: 3.5rem;
+  image-rendering: pixelated;
+}
+
+.registry-record-link {
+  color: #f4f0e8;
+  font-size: 1rem;
+  text-decoration-color: rgb(200 169 107 / 55%);
+  text-underline-offset: 0.2em;
+  text-transform: capitalize;
+}
+
+.registry-record-link:hover {
+  color: var(--rocket-gold-light);
+}
+
+.home-status {
+  color: #f4f0e8;
+}
+
+@media (max-width: 600px) {
+  .registry-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .registry-heading span {
+    text-align: left;
+  }
+}
+
 .pokemon-detail {
   --rocket-red: #e32636;
   --mainframe-bg: #101214;

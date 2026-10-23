@@ -30,7 +30,5 @@ export async function fetchPokemonGeneration(generation: number) {
     .filter((res) => res.status === 'fulfilled')
     .map((i) => i.value)
 
-  console.log(res.body)
-
   return res.body as PokemonGeneration
 }

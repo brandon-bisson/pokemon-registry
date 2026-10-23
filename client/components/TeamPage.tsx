@@ -5,25 +5,33 @@ import LoadingSpinner from './LoadingSpinner'
 import { TeamMember } from '../../models/paataka'
 
 function TeamPage() {
-  const {data: team , isPending, isError, error} = useQuery ({
+  const {
+    data: team,
+    isPending,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ['team'],
-    queryFn: () => fetchTeam()
+    queryFn: () => fetchTeam(),
   })
-  
-    if (isPending) {
-      return <p><LoadingSpinner /></p>
-    }
-  
-    if (isError){
-      return <p>Something Went Wrong: {error.message}</p>
-    }
+
+  if (isPending) {
+    return (
+      <p>
+        <LoadingSpinner />
+      </p>
+    )
+  }
+
+  if (isError) {
+    return <p>Something Went Wrong: {error.message}</p>
+  }
   return (
     <>
-    <p>team page</p>
-    <ul>
+      <p>team page</p>
+      <ul>
         {team.items.map((p: TeamMember) => (
           <li key={p['og-id']}>{p['og-name']}</li>
-          
         ))}
       </ul>
     </>
@@ -31,6 +39,3 @@ function TeamPage() {
 }
 
 export default TeamPage
-
-
-

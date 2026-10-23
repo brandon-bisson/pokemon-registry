@@ -20,7 +20,7 @@ export async function fetchPokemonGeneration(generation: number) {
 //   console.log(values);
 // });
 
-return
+return res.body as PokemonGeneration
 }
 
 

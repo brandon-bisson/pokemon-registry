@@ -51,51 +51,78 @@ function PokemonDetails () {
 
 
   return (
-    
-    <div>
-      <h1>{name.toUpperCase()}</h1>
-      
-      {addMutation.isPending && <p>Loading...</p>}
-      {addMutation.isSuccess && <p>Added!</p>}
-      
-      <button onClick={()=>{addMutation.mutate({ "og-name": pokemon.name,
-  "custom-name": pokemon.name,
-  "og-id": pokemon.id,
-  moves: pokemon.moves.slice(0, 3) })}}>Add Pokemon to team</button> 
-      <h2>Types: </h2>
-      {pokemon.types.map(({ type, slot }) => (
-        <p key={slot}>{type.name}</p>
-      ))}
-      <img
-        src={pokemon.sprites.front_default}
-        alt={`Front Default Sprite for ${pokemon.name}`}
-        onClick={() => cry(pokemon.id)}
-      />
-      <section>
-       <h2>Height: {pokemon.height / 10}{'m'}</h2> 
-       <h2>Weight: {pokemon.weight / 10}{'kg'}</h2>
-       </section>
-      <section>
-        <h2>Abilities: </h2>
-        {pokemon.abilities.map(({ ability, slot }) => (
-          <p key={slot}>{ability.name}</p>
-        ))}
-      </section>
-      <section>
-        <h2>Moves: </h2>
-        {pokemon.moves.map(({ move }) => (
-          <p key={move.name}>{move.name}</p>
-        ))}
-      </section>
-      <section>
-        <h2>Stats: </h2>
-        {pokemon.stats.map(({ stat, base_stat }) => (
-          <p key={stat.name}>
-            {stat.name}: {base_stat}
-          </p>
-        ))}
-      </section>
-    </div>
+    <article className="pokemon-detail">
+      <div className="pokemon-columns">
+        <section className="pokemon-box pokemon-left">
+          <div className="pokemon-hero">
+            <div>
+              <p className="eyebrow">Pokédex entry #{String(pokemon.id).padStart(3, '0')}</p>
+              <h1>{pokemon.name}</h1>
+              <div className="type-list">
+                {pokemon.types.map(({ type, slot }) => (
+                  <span className={`type-badge type-${type.name}`} key={slot}>
+                    {type.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <img
+              className="pokemon-artwork"
+              src={pokemon.sprites.front_default}
+              alt={`Front Default Sprite for ${pokemon.name}`}
+              onClick={() => cry(pokemon.id)}
+            />
+          </div>
+
+          <section className="detail-grid">
+            <div className="detail-card">
+              <h2>Measurements</h2>
+              <p><strong>Height</strong><span>{pokemon.height / 10} m</span></p>
+              <p><strong>Weight</strong><span>{pokemon.weight / 10} kg</span></p>
+            </div>
+            <div className="detail-card">
+              <h2>Abilities</h2>
+              {pokemon.abilities.map(({ ability, slot }) => (
+                <p key={slot}>{ability.name}</p>
+              ))}
+            </div>
+            <div className="detail-card">
+              <h2>Stats</h2>
+              {pokemon.stats.map(({ stat, base_stat }) => (
+                <p className="stat-row" key={stat.name}>
+                  <strong>{stat.name}</strong><span>{base_stat}</span>
+                </p>
+              ))}
+            </div>
+          </section>
+
+          {addMutation.isPending && <p>Loading...</p>}
+          {addMutation.isSuccess && <p className="success-message">Added to your team!</p>}
+          <button
+            className="primary-button"
+            onClick={() =>
+              addMutation.mutate({
+                'og-name': pokemon.name,
+                'custom-name': pokemon.name,
+                'og-id': pokemon.id,
+                moves: pokemon.moves.slice(0, 3),
+              })
+            }
+          >
+            Add Pokemon to team
+          </button>
+        </section>
+
+        <section className="pokemon-box pokemon-right">
+          <div className="detail-card">
+            <h2>Moves</h2>
+            {pokemon.moves.map(({ move }) => (
+              <p key={move.name}>{move.name}</p>
+            ))}
+          </div>
+        </section>
+      </div>
+    </article>
   )
 }
 

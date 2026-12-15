@@ -4,6 +4,12 @@ Browse Pokémon by generation, look up any Pokémon's stats, and add your favour
 
 Built in two days (22–23 Oct 2026) as a group project at [Dev Academy Aotearoa](https://devacademy.co.nz), with [Travis Nicol](https://github.com/Da-Insane-T-Man) and [Htem36](https://github.com/harlem-temoananui), as "Team Rocket".
 
+## Screenshots
+
+![The Pokémon Registry, showing every Pokémon in a generation](docs/screenshots/registry.jpg)
+
+![A Pokémon details page with stats, abilities and moves](docs/screenshots/pokemon-details.jpg)
+
 ## What it does
 
 - **Pokémon Registry (home page):** shows every Pokémon in a generation with its picture.

@@ -74,3 +74,10 @@ boilerplate-phase1-routing is a frontend-only starter template: React + TypeScri
   - Workflow: `promptkit/workflows/reflect.md` — guide for documenting outcomes and next steps.
 - Student notes live in `promptkit/notes/`; The table in `progress-journal.md` is main place to update with reflections. Instructor Activities are in `promptkit/activities/` (read-only).
 - When new workflows arrive, expect additional files under `promptkit/workflows/`.
+
+## Installing skills, plugins and MCP servers
+
+Never run `npx skills`, fetch skills from skills.sh or any other site, or
+install third-party skills, plugins, or MCP servers without the owner's
+explicit approval. Name the item and its source, then wait for a clear yes. A
+high ranking or a "Safe" badge is not proof that it is safe.
